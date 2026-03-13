@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Restaurant - Fast Food Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: linear-gradient(135deg, #fff 0%, #ffe6e6 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .login-btn {
+            background: white;
+            color: #ff0000;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .admin-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            z-index: 2000;
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .price-input {
+            width: 80px;
+            padding: 0.3rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255,0,0,0.8), rgba(204,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #ff0000;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #ffd700;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #ff0000;
+        }
+
+        /* Menu Cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,0,0,0.2);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover .menu-image {
+            transform: scale(1.05);
+        }
+
+        .menu-card h3 {
+            color: #ff0000;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff0000;
+            margin: 1rem 0;
+        }
+
+        .size-selector {
+            margin: 1rem 0;
+        }
+
+        .size-option {
+            display: inline-block;
+            margin: 0.3rem;
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border: 2px solid #ffcccc;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .size-option.active {
+            background: #ff0000;
+            color: white;
+            border-color: #ff0000;
+        }
+
+        /* Deals Grid */
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .deal-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff0000;
+            text-align: center;
+        }
+
+        .deal-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #ff0000;
+            float: right;
+            font-size: 28px;
+            font-weight: editable;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ffcccc;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .order-btn {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin: 0.5rem 0;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+        }
+
+        /* Cart */
+        .cart {
+            position: fixed;
+            right: -400px;
+            top: 100px;
+            width: 400px;
+            height: calc(100vh - 120px);
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s;
+            z-index: 1500;
+            overflow-y: auto;
+        }
+
+        .cart.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: #ff0000;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-toggle {
+            position: fixed;
+            right: 20px;
+            top: 120px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1600;
+            font-size: 1.2rem;
+            width: 60px;
+            height: 60px;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            gap: 1rem;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .order-summary {
+            padding: 1.5rem;
+            background: #fff5f5;
+            margin: 1rem;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ff0000;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .menu-card:nth-child(2) { animation-delay: 0.1s; }
+        .menu-card:nth-child(3) { animation-delay: 0.2s; }
+        .menu-card:nth-child(4) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">🍕 Pizza Restaurant</a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#deals">Deals</a></li>
+                        <li><a href="#pizza">Pizzas</a></li>
+                        <li><a href="#burgers">Burgers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <button class="login-btn" onclick="openModal()">Login/Order</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <h4>👨‍💼 Admin Panel</h4>
+        <button class="order-btn" onclick="logoutAdmin()" style="background: #dc3545; font-size: 0.9rem; padding: 0.5rem;">Logout</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>🍕 Pizza Restaurant</h1>
+            <p>The Brand of Taste | Dine In | Takeaway | Delivery</p>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">01:00 PM - 02:00 AM | Min Order Rs. 300/- | Delivery within 35 mins</p>
+            <a href="#deals" class="cta-btn">Explore Deals</a>
+        </div>
+    </section>
+
+    <!-- Family Deals -->
+    <section id="deals">
+        <div class="container">
+            <h2 class="section-title">👨‍👩‍👧‍👦 FAMILY DEALS</h2>
+            <div class="deals-grid">
+                <div class="deal-item" data-prices='["1700"]' data-name="Family Deal 01 - Large Pizza + Drink">
+                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 01" class="deal-image">
+                    <h3>🥳 Deal 01</h3>
+                    <p>1- Large Pizza<br>1- Lr. Dorzinger<br>1- Ltr. Drink</p>
+                    <div class="price" data-price-index="0">RS. <span id="deal1-price">1700</span>/-</div>
+                    <button class="order-btn" onclick="addToCart('Family Deal 01 - Large Pizza + Drink', 1700)">Add to Cart</button>
+                </div>
+                <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 02 - 4 Mighty Zinger + Drink">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 02" class="deal-image">
+                    <h3>🍔 Deal 02</h3>
+                    <p>4- Mighty Zinger Burger<br>1- Ltr. Drink</p>
+                    <div class="price" data-price-index="0">RS. <span id="deal2-price">1500</span>/-</div>
+                    <button class="order-btn" onclick="addToCart('Family Deal 02 - 4 Mighty Zinger + Drink', 1500)">Add to Cart</button>
+                </div>
+                <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 03 - Pizza + Burger + Drink">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 03" class="deal-image">
+                    <h3>🍕 Deal 03</h3>
+                    <p>2- Small Pizza<br>2- Junior Zinger Burger<br>1- Ltr. Drink</p>
+                    <div class="price" data-price-index="0">RS. <span id="deal3-price">1500</span>/-</div>
+                    <button class="order-btn" onclick="addToCart('Family Deal 03 - Pizza + Burger + Drink', 1500)">Add to Cart</button>
+                </div>
+                <div class="deal-item" data-prices='["1250"]' data-name="Family Deal 04 - 4 Junior Zinger + Drink">
+                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 04" class="deal-image">
+                    <h3>🍗 Deal 04</h3>
+                    <p>4- Junior Zinger Burger<br>1- Ltr. Drink</p>
+                    <div class="price" data-price-index="0">RS. <span id="deal4-price">1250</span>/-</div>
+                    <button class="order-btn" onclick="addToCart('Family Deal 04 - 4 Junior Zinger + Drink', 1250)">Add to Cart</button>
+                </div>
+                <div class="deal-item" data-prices='["920"]' data-name="Family Deal 05 - 4 Chicken Burger + Drink">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 05" class="deal-image">
+                    <h3>🍔 Deal 05</h3>
+                    <p>4- Chicken Burger<br>
+                    1- Ltr. Drink</p>
+                    <div class="price" data-price-index="0">RS. <span id="deal5-price">920</span>/-</div>
+                    <button class="order-btn" onclick="addToCart('Family Deal 05 - 4 Chicken Burger + Drink', 920)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pizza Section -->
+    <section id="pizza" style="background: #ffe6e6;">
+        <div class="container">
+            <h2 class="section-title">🍕 PIZZA FLAVOURS</h2>
+            <div class="menu-grid">
+                <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Tikka Pizza">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Tikka Pizza" class="menu-image">
+                    <h3>Chicken Tikka Pizza</h3>
+                    <div class="size-selector">
+                        <span class="size-option active" data-size="0">Small</span>
+                        <span class="size-option" data-size="1">Medium</span>
+                        <span class="size-option" data-size="2">Large</span>
+                    </div>
+                    <div class="price" data-price-index="0">Rs. <span id="pizza1-price">400</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Fajita Pizza">
+                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Fajita Pizza" class="menu-image">
+                    <h3>Chicken Fajita Pizza</h3>
+                    <div class="size-selector">
+                        <span class="size-option active" data-size="0">Small</span>
+                        <span class="size-option" data-size="1">Medium</span>
+                        <span class="size-option" data-size="2">Large</span>
+                    </div>
+                    <div class="price" data-price-index="0">Rs. <span id="pizza2-price">400</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Cheese Lover Pizza">
+                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cheese Lover Pizza" class="menu-image">
+                    <h3>Cheese Lover Pizza</h3>
+                    <div class="size-selector">
+                        <span class="size-option active" data-size="0">Small</span>
+                        <span class="size-option" data-size="1">Medium</span>
+                        <span class="size-option" data-size="2">Large</span>
+                    </div>
+                    <div class="price" data-price-index="0">Rs. <span id="pizza3-price">400</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Supreme Pizza">
+                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Supreme Pizza" class="menu-image">
+                    <h3>Chicken Supreme Pizza</h3>
+                    <div class="size-selector">
+                        <span class="size-option active" data-size="0">Small</span>
+                        <span class="size-option" data-size="1">Medium</span>
+                        <span class="size-option" data-size="2">Large</span>
+                    </div>
+                    <div class="price" data-price-index="0">Rs. <span id="pizza4-price">400</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Tandoori Pizza">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tandoori Pizza" class="menu-image">
+                    <h3>Tandoori Pizza</h3>
+                    <div class="size-selector">
+                        <span class="size-option active" data-size="0">Small</span>
+                        <span class="size-option" data-size="1">Medium</span>
+                        <span class="size-option" data-size="2">Large</span>
+                    </div>
+                    <div class="price" data-price-index="0">Rs. <span id="pizza5-price">400</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Burger Section -->
+    <section id="burgers" style="background: #fff;">
+        <div class="container">
+            <h2 class="section-title">🍔 BURGERS & ROLLS</h2>
+            <div class="menu-grid">
+                <div class="menu-card" data-prices='["350"]' data-name="Mighty Zinger Burger">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mighty Zinger" class="menu-image">
+                    <h3>Mighty Zinger Burger</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger1-price">350</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["290"]' data-name="Junior Zinger Burger">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Junior Zinger" class="menu-image">
+                    <h3>Junior Zinger Burger</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger2-price">290</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["200"]' data-name="Chicken Patti Burger">
+                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Patti Burger" class="menu-image">
+                    <h3>Chicken Patti Burger</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger3-price">200</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["470"]' data-name="Tower Burger">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tower Burger" class="menu-image">
+                    <h3>Tower Burger</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger4-price">470</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["260"]' data-name="Zinger Paratha Roll">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Paratha Roll" class="menu-image">
+                    <h3>Zinger Paratha Roll</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger5-price">260</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["230"]' data-name="Zinger Shawarma">
+                    <img src="https://images.unsplash.com/photo-1541599468178-c4bd7e14986c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Shawarma" class="menu-image">
+                    <h3>Zinger Shawarma</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="burger6-price">230</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sides & Bevarages  -->
+    <section style="background: #ffe6e6;">
+        <div class="container">
+            <h2 class="section-title">🍟 SIDES & BEVARAGES   </h2>
+            <div class="menu-grid">
+                <div class="menu-card" data-prices='["480"]' data-name="Spicy Crispy Rice">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spicy Crispy Rice" class="menu-image">
+                    <h3>Spicy Crispy Rice</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["480"]' data-name="Pizza Paratha">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pizza Paratha" class="menu-image">
+                    <h3>Pizza Paratha </h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["480"]' data-name="Pasta">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta" class="menu-image">
+                    <h3>Pasta</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["480"]' data-name="Loaded Fries Large">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Loaded Fries" class="menu-image">
+                    <h3>Loaded Fries (Large)</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["350"]' data-name="Hot Wings">
+                    <img src="https://images.unsplash.com/photo-1631044210430-0bc62e240263?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hot Wings" class="menu-image">
+                    <h3>Hot Wings</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side2-price">350</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["150"]' data-name="Crispy Thai Pc">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Crispy Thai" class="menu-image">
+                    <h3>Crispy Thai Pc</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side3-price">150</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["150"]' data-name="1 Ltr Drink">
+                    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="1 Ltr Drink" class="menu-image">
+                    <h3>1 Ltr Drink</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side4-price">150</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["70"]' data-name="345ml Drink">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="345ml Drink" class="menu-image">
+                    <h3>345ml Drink</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side5-price">70</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+                <div class="menu-card" data-prices='["200"]' data-name="Garlic Bread 5pc">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Garlic Bread" class="menu-image">
+                    <h3>Garlic Bread (5pc)</h3>
+                    <div class="price" data-price-index="0">Rs. <span id="side6-price">200</span>/-</div>
+                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                </div>
+    </section>
+
+    <!-- Cart Toggle Button -->
+    <button class="cart-toggle" onclick="toggleCart()">🛒</button>
+
+    <!-- Shopping Cart -->
+    <div id="cart" class="cart">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <span onclick="toggleCart()" style="cursor: pointer; font-size: 1.5rem;">×</span>
+        </div>
+        <div id="cart-items"></div>
+        <div class="order-summary">
+            <h3>Total: <span id="cart-total">Rs. 0/-</span></h3>
+            <button class="order-btn" onclick="openModal()" style="background: #28a745; margin-top: 1rem;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2 style="color: #ff0000;">👨‍💼 Admin Login</h2>
+            <div class="form-group">
+                <input type="email" id="adminEmail" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="adminPassword" placeholder="Password" required>
+            </div>
+            <button class="order-btn" onclick="loginAdmin()" style="background: #28a745;">Login</button>
+        </div>
+    </div>
+
+    <!-- Login/Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="color: #ff0000; margin-bottom: 2rem;">📋 Complete Your Order</h2>
+            
+            <div id="customer-info">
+                <h3>Customer Information</h3>
+                <div class="form-group">
+                    <input type="text" id="customerName" placeholder="Full Name *" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="customerPhone" placeholder="Mobile Number *" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="customerAddress" placeholder="Complete Address *" required>
+                </div>
+                <div class="form-group">
+                    <select id="orderType">
+                        <option value="">Select Order Type</option>
+                        <option value="delivery">Delivery (Rs. 50 extra)</option>
+                        <option value="takeaway">Takeaway</option>
+                        <option value="dinein">Dine In</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="order-summary-modal" style="margin-top: 2rem; background: #f8f9fa; padding: 1.5rem; border-radius: 10px; display: none;">
+                <h3>Order Summary</h3>
+                <div id="modal-cart-items"></div>
+                <div style="font-size: 1.2rem; font-weight: bold; margin-top: 1rem;">
+                    Grand Total: <span id="modal-total" style="color: #ff0000;">Rs. 0/-</span>
+                </div>
+            </div>
+
+            <button class="order-btn" onclick="placeOrder()" style="margin-top: 2rem;">✅ Place Order Now</button>
+        </div>
+            </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <h2 style="color: #28a745;">✅ Order Placed Successfully!</h2>
+            <p>Your order has been received. Our team will contact you shortly.</p>
+            <p style="font-size: 1.2rem; font-weight: bold; color: #ff0000;">Order ID: <span id="orderId"></span></p>
+            <button class="order-btn" onclick="closeSuccessModal()" style="background: #28a745;">Thank You! 🎉</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🍕 Pizza Restaurant</h3>
+                    <p>The Brand of Taste</p>
+                    <p><strong>Timings:</strong> 01:00 PM - 02:00 AM</p>
+                    <p><strong>Min Order:</strong> Rs. 300/-</p>
+                </div>
+                <div class="footer-section">
+                    <h3>📞 Contact Us</h3>
+                    <p>0302-7474126</p>
+                    <p>0312-9899443</p>
+                    <p><strong>Delivery:</strong> Within 35 Minutes</p>
+                </div>
+                <div class="footer-section">
+                    <h3>📍 Location</h3>
+                    <p>Sector x</p>
+                    <p>Road x</p>
+                    <p>town x</p>
+                    <p>city x</p>
+                </div>
+                <div class="footer-section">
+                    <h3>🛵 Services</h3>
+                    <p>✅ Dine In</p>
+                    <p>✅ Takeaway</p>
+                    <p>✅ Delivery</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pizza Restaurant. All Rights Reserved. | Made with ❤️ for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let orderIdCounter = 1000;
+        let isAdminLoggedIn = false;
+        const ADMIN_EMAIL = 'xyz@gmail.com';
+        const ADMIN_PASSWORD = '12345678';
+
+        // Price storage object
+        const prices = {
+            'deal1-price': 1700, 'deal2-price': 1500, 'deal3-price': 1500, 'deal4-price': 1250, 'deal5-price': 920,
+            'pizza1-price': 400, 'pizza2-price': 400, 'pizza3-price': 400, 'pizza4-price': 400, 'pizza5-price': 400,
+            'burger1-price': 350, 'burger2-price': 290, 'burger3-price': 200, 'burger4-price': 470, 'burger5-price': 260, 'burger6-price': 230,
+            'side1-price': 480, 'side2-price': 350, 'side3-price': 150, 'side4-price': 150, 'side5-price': 70, 'side6-price': 200
+        };
+
+        // Admin Functions
+        function loginAdmin() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                document.getElementById('adminModal').style.display = 'none';
+                document.getElementById('adminPanel').classList.add('active');
+                alert('Admin login successful! You can now edit prices.');
+                makePricesEditable();
+            } else {
+                alert('Invalid credentials!');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminPanel').classList.remove('active');
+            // Reset price inputs to display mode
+            document.querySelectorAll('.price-input').forEach(input => {
+                const span = input.parentElement.querySelector('span');
+                if (span) {
+                    span.textContent = input.value;
+                    input.style.display = 'none';
+                    span.style.display = 'inline';
+                }
+            });
+        }
+
+        function makePricesEditable() {
+            document.querySelectorAll('.price span').forEach(span => {
+                const priceId = span.id;
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'price-input';
+                input.value = prices[priceId] || span.textContent;
+                input.min = 0;
+                
+                input.onchange = function() {
+                    prices[priceId] = parseInt(this.value);
+                    span.textContent = this.value;
+                };
+                
+                span.parentElement.appendChild(input);
+                input.style.display = 'inline';
+                span.style.display = 'none';
+            });
+        }
+
+        // Size selection functions
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('size-option')) {
+                const sizeOptions = e.target.parentElement.querySelectorAll('.size-option');
+                sizeOptions.forEach(option => option.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                const card = e.target.closest('.menu-card');
+                const priceEl = card.querySelector('.price');
+                const priceIndex = e.target.dataset.size;
+                const pricesArray = JSON.parse(card.dataset.prices);
+                const sizesArray = JSON.parse(card.dataset.sizes);
+                const priceSpan = priceEl.querySelector('span');
+                
+                priceSpan.textContent = pricesArray[priceIndex];
+                priceEl.dataset.priceIndex = priceIndex;
+            }
+        });
+
+        function addSelectedToCart(button) {
+            const card = button.closest('.menu-card');
+            const name = card.dataset.name;
+            const priceIndex = card.querySelector('.price').dataset.priceIndex;
+            const pricesArray = JSON.parse(card.dataset.prices);
+            const sizesArray = JSON.parse(card.dataset.sizes);
+            const size = sizesArray ? sizesArray[priceIndex] : '';
+            const price = parseInt(pricesArray[priceIndex]);
+            
+            const itemName = size ? `${name} - ${size}` : name;
+            addToCart(itemName, price);
+        }
+
+        // Cart Functions
+        function addToCart(itemName, price) {
+            cart.push({ name: itemName, price: price, qty: 1 });
+            updateCart();
+            toggleCart();
+            alert(`${itemName} added to cart! 🛒`);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="${item.name}">
+                        <div style="flex: 1;">
+                            <strong>${item.name}</strong><br>
+                            <small>Rs. ${item.price}/- x ${item.qty}</small>
+                        </div>
+                        <div style="font-weight: bold; color: #ff0000;">
+                            Rs. ${item.price * item.qty}/-
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartTotal.textContent = `Rs. ${total}/-`;
+            updateModalCart();
+        }
+
+        function toggleCart() {
+            const cart = document.getElementById('cart');
+            cart.classList.toggle('active');
+        }
+
+        // Modal Functions
+        function openModal() {
+            if (!isAdminLoggedIn) {
+                document.getElementById('adminModal').style.display = 'block';
+                return;
+            }
+            document.getElementById('orderModal').style.display = 'block';
+            updateModalCart();
+            if (cart.length > 0) {
+                document.getElementById('order-summary-modal').style.display = 'block';
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function updateModalCart() {
+            const modalItems = document.getElementById('modal-cart-items');
+            const modalTotal = document.getElementById('modal-total');
+            let total = 0;
+            
+            modalItems.innerHTML = '';
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                modalItems.innerHTML += `
+                    <div style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                        <strong>${item.name}</strong> - Rs. ${item.price * item.qty}/-
+                    </div>
+                `;
+            });
+            
+            let deliveryCharge = 0;
+            const orderType = document.getElementById('orderType').value;
+            if (orderType === 'delivery') deliveryCharge = 50;
+            
+            modalTotal.textContent = `Rs. ${total + deliveryCharge}/-`;
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const orderType = document.getElementById('orderType').value;
+
+            if (!name || !phone || !address || !orderType || cart.length === 0) {
+                alert('Please fill all fields and add items to cart!');
+                return;
+            }
+
+            orderIdCounter++;
+            document.getElementById('orderId').textContent = `BB${orderIdCounter}`;
+            
+            // Simulate order placement
+            closeModal();
+            document.getElementById('successModal').style.display = 'block';
+            
+            // Reset cart
+            cart = [];
+            updateCart();
+            
+            // Reset form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+            document.getElementById('orderType').value = '';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Event Listeners
+        document.getElementById('orderType').addEventListener('change', updateModalCart);
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const adminModal = document.getElementById('adminModal');
+            const orderModal = document.getElementById('orderModal');
+            const successModal = document.getElementById('successModal');
+            
+            if (event.target == adminModal) {
+                closeAdminModal();
+            }
+            if (event.target == orderModal) {
+                closeModal();
+            }
+            if (event.target == successModal) {
+                closeSuccessModal();
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 0, 0, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(90deg, #ff0000, #cc0000)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Initialize
+        updateCart();
+    </script>
+</body>
+</html>
