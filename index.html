@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Firebase App (always required) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<!-- Firebase Database -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script><!-- Firebase App (always required) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<!-- Firebase Database -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizza Restaurant - Fast Food Restaurant</title>
@@ -25,17 +32,14 @@
         }
 
         /* Header */
-        header {
-            background: linear-gradient(90deg, #ff0000, #cc0000);
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
+      header {
+    background: linear-gradient(90deg, #ff0000, #cc0000);
+    color: white;
+    padding: 1rem 0;
+    position: relative;   /* changed from fixed */
+    width: 100%;
+    z-index: 1000;
+}
         .header-content {
             display: flex;
             justify-content: space-between;
@@ -258,16 +262,17 @@
         }
 
         /* Login Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-        }
+       .modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    pointer-events: auto;  /* ✅ ADDED */
+}
 
         .modal-content {
             background-color: white;
@@ -281,14 +286,15 @@
             overflow-y: auto;
         }
 
-        .close {
-            color: #ff0000;
-            float: right;
-            font-size: 28px;
-            font-weight: editable;
-            cursor: pointer;
-        }
-
+       .close {
+    color: #ff0000;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;  /* ✅ CHANGED: was 'editable' */
+    cursor: pointer;
+    pointer-events: auto;  /* ✅ ADDED */
+    z-index: 10;  /* ✅ ADDED */
+}
         .form-group {
             margin-bottom: 1.5rem;
         }
@@ -347,22 +353,22 @@
             align-items: center;
         }
 
-        .cart-toggle {
-            position: fixed;
-            right: 20px;
-            top: 120px;
-            background: #ff0000;
-            color: white;
-            border: none;
-            padding: 1rem;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 1600;
-            font-size: 1.2rem;
-            width: 60px;
-            height: 60px;
-        }
-
+    .cart-toggle {
+    position: fixed;
+    right: 20px;
+    top: 120px;
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1600;
+    font-size: 1.2rem;
+    width: 60px;
+    height: 60px;
+    pointer-events: auto !important;  /* ✅ ADDED */
+}
         .cart-item {
             display: flex;
             padding: 1rem;
@@ -444,11 +450,194 @@
         .menu-card:nth-child(2) { animation-delay: 0.1s; }
         .menu-card:nth-child(3) { animation-delay: 0.2s; }
         .menu-card:nth-child(4) { animation-delay: 0.3s; }
+/* Hide cart images & fix layout */
+.cart-item img {
+    display: none !important;
+}
+
+.price-input {
+    width: 80px !important;
+    padding: 0.3rem !important;
+    border: 1px solid #ddd !important;
+    border-radius: 5px !important;
+    font-weight: bold !important;
+}
+/* Admin Panel - Updated with tabs */
+.admin-panel {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    z-index: 2000;
+    display: none;
+    width: 450px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.admin-panel.active {
+    display: block;
+}
+
+.admin-tabs {
+    display: flex;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.admin-tab {
+    flex: 1;
+    padding: 0.8rem;
+    background: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.admin-tab.active {
+    background: white;
+    color: #28a745;
+}
+
+.admin-tab-content {
+    display: none;
+}
+
+.admin-tab-content.active {
+    display: block;
+}
+
+.orders-section {
+    background: white;
+    color: #333;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.order-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    border-left: 4px solid #ff0000;
+}
+
+.order-item.completed {
+    border-left-color: #28a745;
+}
+
+.order-item h5 {
+    margin: 0 0 0.5rem 0;
+    color: #ff0000;
+}
+
+.order-status {
+    font-weight: bold;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Responsive for admin panel */
+@media (max-width: 768px) {
+    .admin-panel {
+        width: 95%;
+        right: 2.5%;
+    }
+}
+/* Hamburger Button */
+
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    width:30px;
+}
+
+.menu-toggle span{
+    background:#fff;
+    height:3px;
+    width:100%;
+    margin:4px 0;
+    display:block;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width:768px){
+
+nav ul{
+    display:none;
+    flex-direction:column;
+    width:100%;
+    background:#111;
+    position:absolute;
+    top:60px;
+    left:0;
+}
+
+nav ul.active{
+    display:flex;
+}
+
+.menu-toggle{
+    display:flex;
+}
+
+header{
+    flex-wrap:wrap;
+}
+
+}
+
+
+/* Large Screens (Smart TVs etc) */
+
+@media (min-width:1400px){
+
+body{
+    font-size:20px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+}
     </style>
 </head>
 <body>
     <!-- Header -->
     <header>
+<div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<div style="text-align:center;margin-top:110px;">
+<input type="text" id="menuSearch"
+placeholder="Search food..."
+style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
+</div>
         <div class="container">
             <div class="header-content">
                 <a href="#" class="logo">🍕 Pizza Restaurant</a>
@@ -462,16 +651,46 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
-                <button class="login-btn" onclick="openModal()">Login/Order</button>
+                <button id="loginLogoutBtn" class="login-btn" onclick="handleLoginLogout()">
+    <span id="loginText">Login to Order</span>
+</button>
             </div>
         </div>
     </header>
 
-    <!-- Admin Panel -->
-    <div id="adminPanel" class="admin-panel">
-        <h4>👨‍💼 Admin Panel</h4>
-        <button class="order-btn" onclick="logoutAdmin()" style="background: #dc3545; font-size: 0.9rem; padding: 0.5rem;">Logout</button>
+   <!-- Updated Admin Panel with Separate Orders Section -->
+<div id="adminPanel" class="admin-panel">
+    <h4>👨‍💼 Admin Panel</h4>
+    
+    <!-- Admin Tabs -->
+    <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('orders')">📋 Orders</button>
+        <button class="admin-tab" onclick="switchAdminTab('prices')">💰 Prices</button>
     </div>
+
+    <!-- Orders Tab - SEPARATE SECTION -->
+    <div id="orders-tab" class="admin-tab-content active">
+        <div class="orders-section">
+            <h5>📦 Recent Orders</h5>
+            <div id="admin-orders" style="max-height: 400px; overflow-y: auto;"></div>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.9rem;">
+                <strong>Total Orders: <span id="total-orders">0</span></strong> | 
+                Pending: <span id="pending-orders">0</span> | 
+                Completed: <span id="completed-orders">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prices Tab -->
+    <div id="prices-tab" class="admin-tab-content">
+        <h5>💰 Edit Prices</h5>
+        <div style="max-height: 300px; overflow-y: auto;">
+            <div id="admin-prices"></div>
+        </div>
+    </div>
+
+    <button class="order-btn" onclick="logoutAdmin()" style="background: #dc3545; font-size: 0.9rem; padding: 0.5rem; margin-top: 1rem;">Logout</button>
+</div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -489,35 +708,35 @@
             <h2 class="section-title">👨‍👩‍👧‍👦 FAMILY DEALS</h2>
             <div class="deals-grid">
                 <div class="deal-item" data-prices='["1700"]' data-name="Family Deal 01 - Large Pizza + Drink">
-                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 01" class="deal-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>🥳 Deal 01</h3>
                     <p>1- Large Pizza<br>1- Lr. Dorzinger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal1-price">1700</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 01 - Large Pizza + Drink', 1700)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 02 - 4 Mighty Zinger + Drink">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 02" class="deal-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>🍔 Deal 02</h3>
                     <p>4- Mighty Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal2-price">1500</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 02 - 4 Mighty Zinger + Drink', 1500)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 03 - Pizza + Burger + Drink">
-                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 03" class="deal-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>🍕 Deal 03</h3>
                     <p>2- Small Pizza<br>2- Junior Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal3-price">1500</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 03 - Pizza + Burger + Drink', 1500)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1250"]' data-name="Family Deal 04 - 4 Junior Zinger + Drink">
-                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 04" class="deal-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>🍗 Deal 04</h3>
                     <p>4- Junior Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal4-price">1250</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 04 - 4 Junior Zinger + Drink', 1250)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["920"]' data-name="Family Deal 05 - 4 Chicken Burger + Drink">
-                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 05" class="deal-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>🍔 Deal 05</h3>
                     <p>4- Chicken Burger<br>
                     1- Ltr. Drink</p>
@@ -534,7 +753,7 @@
             <h2 class="section-title">🍕 PIZZA FLAVOURS</h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Tikka Pizza">
-                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Tikka Pizza" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Chicken Tikka Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -542,10 +761,10 @@
                         <span class="size-option" data-size="2">Large</span>
                     </div>
                     <div class="price" data-price-index="0">Rs. <span id="pizza1-price">400</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Fajita Pizza">
-                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Fajita Pizza" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Chicken Fajita Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -553,10 +772,10 @@
                         <span class="size-option" data-size="2">Large</span>
                     </div>
                     <div class="price" data-price-index="0">Rs. <span id="pizza2-price">400</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Cheese Lover Pizza">
-                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cheese Lover Pizza" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Cheese Lover Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -564,10 +783,10 @@
                         <span class="size-option" data-size="2">Large</span>
                     </div>
                     <div class="price" data-price-index="0">Rs. <span id="pizza3-price">400</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Supreme Pizza">
-                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Supreme Pizza" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Chicken Supreme Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -575,10 +794,10 @@
                         <span class="size-option" data-size="2">Large</span>
                     </div>
                     <div class="price" data-price-index="0">Rs. <span id="pizza4-price">400</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Tandoori Pizza">
-                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tandoori Pizza" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Tandoori Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -586,7 +805,7 @@
                         <span class="size-option" data-size="2">Large</span>
                     </div>
                     <div class="price" data-price-index="0">Rs. <span id="pizza5-price">400</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -598,40 +817,40 @@
             <h2 class="section-title">🍔 BURGERS & ROLLS</h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["350"]' data-name="Mighty Zinger Burger">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mighty Zinger" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Mighty Zinger Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger1-price">350</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["290"]' data-name="Junior Zinger Burger">
-                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Junior Zinger" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Junior Zinger Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger2-price">290</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["200"]' data-name="Chicken Patti Burger">
-                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Patti Burger" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Chicken Patti Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger3-price">200</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["470"]' data-name="Tower Burger">
-                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tower Burger" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Tower Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger4-price">470</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["260"]' data-name="Zinger Paratha Roll">
-                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Paratha Roll" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Zinger Paratha Roll</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger5-price">260</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["230"]' data-name="Zinger Shawarma">
-                    <img src="https://images.unsplash.com/photo-1541599468178-c4bd7e14986c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Shawarma" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Zinger Shawarma</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger6-price">230</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -643,63 +862,68 @@
             <h2 class="section-title">🍟 SIDES & BEVARAGES   </h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["480"]' data-name="Spicy Crispy Rice">
-                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spicy Crispy Rice" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Spicy Crispy Rice</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Pizza Paratha">
-                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pizza Paratha" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Pizza Paratha </h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Pasta">
-                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Pasta</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Loaded Fries Large">
-                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Loaded Fries" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Loaded Fries (Large)</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["350"]' data-name="Hot Wings">
-                    <img src="https://images.unsplash.com/photo-1631044210430-0bc62e240263?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hot Wings" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Hot Wings</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side2-price">350</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["150"]' data-name="Crispy Thai Pc">
-                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Crispy Thai" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>Crispy Thai Pc</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side3-price">150</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["150"]' data-name="1 Ltr Drink">
-                    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="1 Ltr Drink" class="menu-image">
+                  <img src="burger.jpg" class="editable-image">
                     <h3>1 Ltr Drink</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side4-price">150</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["70"]' data-name="345ml Drink">
-                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="345ml Drink" class="menu-image">
+                    <img src="burger.jpg" class="editable-image">
                     <h3>345ml Drink</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side5-price">70</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["200"]' data-name="Garlic Bread 5pc">
-                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Garlic Bread" class="menu-image">
+                   <img src="burger.jpg" class="editable-image">
                     <h3>Garlic Bread (5pc)</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side6-price">200</span>/-</div>
-                    <button class="order-btn" onclick="addSelectedToCart(this)">Add to Cart</button>
+                    <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
+        </div>
+    </div>
+
     </section>
 
     <!-- Cart Toggle Button -->
-    <button class="cart-toggle" onclick="toggleCart()">🛒</button>
+    <button class="cart-toggle" onclick="toggleCart()">
+🛒 <span id="cart-count" style="position:absolute;top:-5px;right:-5px;background:#ffd700;color:black;font-size:12px;border-radius:50%;padding:3px 6px;font-weight:bold;">0</span>
+</button>
 
     <!-- Shopping Cart -->
     <div id="cart" class="cart">
@@ -728,46 +952,54 @@
             <button class="order-btn" onclick="loginAdmin()" style="background: #28a745;">Login</button>
         </div>
     </div>
-
-    <!-- Login/Order Modal -->
-    <div id="orderModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2 style="color: #ff0000; margin-bottom: 2rem;">📋 Complete Your Order</h2>
-            
-            <div id="customer-info">
-                <h3>Customer Information</h3>
-                <div class="form-group">
-                    <input type="text" id="customerName" placeholder="Full Name *" required>
-                </div>
-                <div class="form-group">
-                    <input type="tel" id="customerPhone" placeholder="Mobile Number *" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" id="customerAddress" placeholder="Complete Address *" required>
-                </div>
-                <div class="form-group">
-                    <select id="orderType">
-                        <option value="">Select Order Type</option>
-                        <option value="delivery">Delivery (Rs. 50 extra)</option>
-                        <option value="takeaway">Takeaway</option>
-                        <option value="dinein">Dine In</option>
-                    </select>
-                </div>
+ <!-- Login/Order Modal - REMOVED SOCIAL LOGIN BUTTONS -->
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 style="color: #ff0000; margin-bottom: 2rem;">🔐 Please Login First</h2>
+        
+        <div id="login-form">
+            <div class="form-group">
+                <input type="email" id="loginEmail" placeholder="Email *" required>
             </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" placeholder="Password *" required>
+            </div>
+            <!-- REMOVED: Google, Apple, Facebook buttons -->
+            <button class="order-btn" onclick="loginCustomer()">Login</button>
+            <p style="margin-top: 1rem;">New User? <a href="#" onclick="showCustomerForm()" style="color: #ff0000;">Register</a></p>
+        </div>
 
-            <div id="order-summary-modal" style="margin-top: 2rem; background: #f8f9fa; padding: 1.5rem; border-radius: 10px; display: none;">
+        <div id="customer-info" style="display: none;">
+            <h3>Customer Information</h3>
+            <div class="form-group">
+                <input type="text" id="customerName" placeholder="Full Name *" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" id="customerPhone" placeholder="Mobile Number *" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="customerAddress" placeholder="Complete Address *" required>
+            </div>
+            <div class="form-group">
+                <select id="orderType">
+                    <option value="">Select Order Type</option>
+                    <option value="delivery">Delivery (Rs. 50 extra)</option>
+                    <option value="takeaway">Takeaway</option>
+                    <option value="dinein">Dine In</option>
+                </select>
+            </div>
+            <div id="order-summary-modal" style="margin-top: 2rem; background: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
                 <h3>Order Summary</h3>
                 <div id="modal-cart-items"></div>
                 <div style="font-size: 1.2rem; font-weight: bold; margin-top: 1rem;">
                     Grand Total: <span id="modal-total" style="color: #ff0000;">Rs. 0/-</span>
                 </div>
             </div>
-
             <button class="order-btn" onclick="placeOrder()" style="margin-top: 2rem;">✅ Place Order Now</button>
         </div>
-            </div>
     </div>
+</div>
 
     <!-- Success Modal -->
     <div id="successModal" class="modal">
@@ -815,269 +1047,502 @@
         </div>
     </footer>
 
-    <script>
-        let cart = [];
-        let orderIdCounter = 1000;
-        let isAdminLoggedIn = false;
-        const ADMIN_EMAIL = 'xyz@gmail.com';
-        const ADMIN_PASSWORD = '12345678';
+<script>
+let cart = [];
+let orderIdCounter = parseInt(localStorage.getItem('orderIdCounter')) || 1000;
+let isAdminLoggedIn = false;
+let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+const ADMIN_EMAIL = 'shazghar68@gmail.com';
+const ADMIN_PASSWORD = 'shah1214';
 
-        // Price storage object
-        const prices = {
-            'deal1-price': 1700, 'deal2-price': 1500, 'deal3-price': 1500, 'deal4-price': 1250, 'deal5-price': 920,
-            'pizza1-price': 400, 'pizza2-price': 400, 'pizza3-price': 400, 'pizza4-price': 400, 'pizza5-price': 400,
-            'burger1-price': 350, 'burger2-price': 290, 'burger3-price': 200, 'burger4-price': 470, 'burger5-price': 260, 'burger6-price': 230,
-            'side1-price': 480, 'side2-price': 350, 'side3-price': 150, 'side4-price': 150, 'side5-price': 70, 'side6-price': 200
+const prices = {
+    'deal1-price': 1700, 'deal2-price': 1500, 'deal3-price': 1500, 'deal4-price': 1250, 'deal5-price': 920,
+    'pizza1-price': 400, 'pizza2-price': 400, 'pizza3-price': 400, 'pizza4-price': 400, 'pizza5-price': 400,
+    'burger1-price': 350, 'burger2-price': 290, 'burger3-price': 200, 'burger4-price': 470, 'burger5-price': 260, 'burger6-price': 230,
+    'side1-price': 480, 'side2-price': 350, 'side3-price': 150, 'side4-price': 150, 'side5-price': 70, 'side6-price': 200
+};
+
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+// ✅ ADD TO CART FUNCTIONS
+function addToCart(itemName, price) {
+    cart.push({ name: itemName, price, qty: 1 });
+    updateCart();
+    toggleCart();
+}
+
+function addToCartFromCard(button) {
+    const card = button.closest('.menu-card, .deal-item');
+    const name = card.dataset.name;
+    const idx = card.querySelector('.price').dataset.priceIndex || '0';
+    const pricesData = JSON.parse(card.dataset.prices);
+    const sizes = JSON.parse(card.dataset.sizes || '["Regular"]');
+    const price = parseInt(pricesData[idx]);
+    const itemName = sizes[idx] ? `${name} - ${sizes[idx]}` : name;
+    addToCart(itemName, price);
+}
+
+// SIZE SELECTION
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('size-option')) {
+        e.target.parentElement.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('active'));
+        e.target.classList.add('active');
+        const card = e.target.closest('.menu-card');
+        const priceEl = card.querySelector('.price');
+        const idx = e.target.dataset.size;
+        const prices = JSON.parse(card.dataset.prices);
+        priceEl.querySelector('span').textContent = prices[idx];
+        priceEl.dataset.priceIndex = idx;
+    }
+});
+
+// CART FUNCTIONS
+function updateCart() {
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    cartItems.innerHTML = '';
+    let total = 0;
+    
+    cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        cartItems.innerHTML += `
+            <div class="cart-item" style="align-items: center;">
+                <div style="flex:1">
+                    <strong>${item.name}</strong><br>
+                    <small>Rs.${item.price}/- | Qty: </small>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <button onclick="updateQty(${idx},-1)" style="background:#dc3545;color:white;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;">-</button>
+                    <span style="min-width:30px;text-align:center;font-weight:bold;font-size:1.1rem;">${item.qty}</span>
+                    <button onclick="updateQty(${idx},1)" style="background:#28a745;color:white;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;">+</button>
+                    <button onclick="removeItem(${idx})" style="background:#6c757d;color:white;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold;margin-left:0.5rem;">✕</button>
+                    <span style="font-weight:bold;color:#ff0000;margin-left:1rem;">Rs.${item.price*item.qty}/-</span>
+                </div>
+            </div>`;
+    });
+    cartTotal.textContent = `Rs. ${total}/-`;
+    updateModalCart();
+}
+
+function updateQty(idx, change) {
+    cart[idx].qty = Math.max(1, cart[idx].qty + change);
+    updateCart();
+}
+
+function removeItem(idx) {
+    cart.splice(idx, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    document.getElementById('cart').classList.toggle('active');
+}
+
+// 🔥 LOGIN/LOGOUT SYSTEM - EXACTLY AS REQUESTED
+function handleLoginLogout() {
+    if (!isLoggedIn) {
+        // 1. SHOW LOGIN MODAL
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('customer-info').style.display = 'none';
+        document.getElementById('orderModal').style.display = 'block';
+    } else {
+        // LOGOUT
+        logoutCustomer();
+    }
+}
+
+function updateLoginButton() {
+    const btn = document.getElementById('loginLogoutBtn');
+    const text = document.getElementById('loginText');
+    
+    if (isLoggedIn && currentUser) {
+        if (currentUser.role === 'admin') {
+            text.textContent = 'Admin Logout';
+            btn.style.background = '#dc3545';
+            btn.style.color = 'white';
+        } else {
+            text.textContent = `Logout (${currentUser.name || currentUser.email.split('@')[0]})`;
+            btn.style.background = '#28a745';
+            btn.style.color = 'white';
+        }
+    } else {
+        text.textContent = 'Login to Order';
+        btn.style.background = 'white';
+        btn.style.color = '#ff0000';
+    }
+}
+
+function loginCustomer() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    if (!email || !password) {
+        alert('Please enter email and password');
+        return;
+    }
+    
+    // ADMIN LOGIN
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        isLoggedIn = true;
+        currentUser = { email: ADMIN_EMAIL, role: 'admin', name: 'Admin' };
+        document.getElementById('adminPanel').classList.add('active');
+        document.getElementById('orderModal').style.display = 'none';
+        makePricesEditable();
+        loadOrders();
+        saveLoginState();
+        return;
+    }
+    
+    // CUSTOMER LOGIN
+    isLoggedIn = true;
+    currentUser = { 
+        email: email, 
+        name: email.split('@')[0],
+        password: password
+    };
+    
+    saveLoginState();
+    document.getElementById('orderModal').style.display = 'none';
+    updateLoginButton();
+}
+
+function saveLoginState() {
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    localStorage.setItem('orderIdCounter', orderIdCounter.toString());
+}
+
+function logoutCustomer() {
+    if (currentUser && currentUser.role === 'admin') {
+        logoutAdmin();
+        return;
+    }
+    
+    isLoggedIn = false;
+    currentUser = null;
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('currentUser');
+    updateLoginButton();
+}
+
+// 🔥 CHECKOUT FLOW - EXACT SPECIFICATION
+function openModal() {
+    if (cart.length === 0) return;
+    
+    if (!isLoggedIn) {
+        // STEP 1: NOT LOGGED IN → SHOW LOGIN
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('customer-info').style.display = 'none';
+        document.getElementById('orderModal').style.display = 'block';
+        return;
+    }
+    
+    // STEP 2: LOGGED IN → SHOW CUSTOMER DETAILS + PLACE ORDER BUTTON
+    showCustomerDetails();
+}
+
+function showCustomerDetails() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('customer-info').style.display = 'block';
+    document.getElementById('orderModal').style.display = 'block';
+    
+    // Pre-fill saved customer details
+    if (currentUser.name) document.getElementById('customerName').value = currentUser.name;
+    if (currentUser.phone) document.getElementById('customerPhone').value = currentUser.phone;
+    if (currentUser.address) document.getElementById('customerAddress').value = currentUser.address;
+    if (currentUser.orderType) document.getElementById('orderType').value = currentUser.orderType;
+    
+    updateModalCart();
+}
+
+function showCustomerForm() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('customer-info').style.display = 'block';
+    updateModalCart();
+}
+
+// MODAL FUNCTIONS
+function closeModal() {
+    document.getElementById('orderModal').style.display = 'none';
+}
+
+function updateModalCart() {
+    const itemsEl = document.getElementById('modal-cart-items');
+    const totalEl = document.getElementById('modal-total');
+    if (!itemsEl) return;
+    
+    let total = 0;
+    itemsEl.innerHTML = '';
+    cart.forEach(item => {
+        total += item.price * item.qty;
+        itemsEl.innerHTML += `<div style="padding:0.5rem 0;border-bottom:1px solid #eee;"><strong>${item.name}</strong> x${item.qty} - Rs.${item.price*item.qty}/-</div>`;
+    });
+    
+    const orderType = document.getElementById('orderType')?.value;
+    total += (orderType === 'delivery') ? 50 : 0;
+    totalEl.textContent = `Rs. ${total}/-`;
+}
+
+function placeOrder() {
+    const name = document.getElementById('customerName').value;
+    const phone = document.getElementById('customerPhone').value;
+    const address = document.getElementById('customerAddress').value;
+    const orderType = document.getElementById('orderType').value;
+    document.getElementById('orderSound').play();
+
+    if (!name || !phone || !orderType || cart.length === 0) {
+        alert('Please fill all required fields');
+        return;
+    }
+
+    // ✅ SAVE CUSTOMER DETAILS PERMANENTLY TO USER PROFILE
+    currentUser.name = name;
+    currentUser.phone = phone;
+    currentUser.address = address;
+    currentUser.orderType = orderType;
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+    // ✅ GENERATE ORDER ID & SHOW IN ADMIN PANEL
+    orderIdCounter++;
+    const orderId = `BB${orderIdCounter}`;
+    document.getElementById('orderId').textContent = orderId;
+    
+    const order = {
+        id: orderId,
+        customer: name,
+        phone: phone,
+        address: address,
+        orderType: orderType,
+        items: [...cart],
+        total: parseInt(document.getElementById('modal-total').textContent.replace('Rs. ', '').replace('/-', '')),
+        status: 'pending',
+        timestamp: new Date().toLocaleString()
+    };
+    
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+    localStorage.setItem('orderIdCounter', orderIdCounter.toString());
+    
+    // SUCCESS
+    closeModal();
+    document.getElementById('successModal').style.display = 'block';
+    
+    cart = [];
+    updateCart();
+    
+    // Clear form fields
+    ['customerName','customerPhone','customerAddress','orderType'].forEach(id => {
+        document.getElementById(id).value = '';
+        document.getElementById('cart-count').textContent = cart.length;
+    });
+}
+
+// ADMIN FUNCTIONS
+function closeAdminModal() {
+    document.getElementById('adminModal').style.display = 'none';
+}
+
+function closeSuccessModal() {
+    document.getElementById('successModal').style.display = 'none';
+}
+
+function logoutAdmin() {
+    isAdminLoggedIn = false;
+    isLoggedIn = false;
+    currentUser = null;
+    document.getElementById('adminPanel').classList.remove('active');
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('currentUser');
+    updateLoginButton();
+}
+
+function makePricesEditable() {
+    document.querySelectorAll('.price span').forEach(span => {
+        const id = span.id;
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.className = 'price-input';
+        input.value = prices[id] || span.textContent;
+        input.min = 0;
+        input.onchange = () => {
+            prices[id] = parseInt(input.value);
+            span.textContent = input.value;
         };
+        span.parentElement.appendChild(input);
+        input.style.display = 'inline';
+        span.style.display = 'none';
+    });
+}
 
-        // Admin Functions
-        function loginAdmin() {
-            const email = document.getElementById('adminEmail').value;
-            const password = document.getElementById('adminPassword').value;
+function loadOrders() {
+    const ordersEl = document.getElementById('admin-orders');
+    ordersEl.innerHTML = orders.map(order => `
+        <div style="background:#f8f9fa;padding:1rem;margin:0.5rem 0;border-radius:8px;border-left:4px solid ${order.status === 'completed' ? '#28a745' : '#ff0000'};">
+            <div><strong>Order #${order.id}</strong> | ${order.timestamp}</div>
+            <div><strong>${order.customer}</strong> | ${order.phone}</div>
+            <div>${order.orderType} | ${order.address}</div>
+            <div>Items: ${order.items.length} | Total: Rs.${order.total}/-</div>
+            <div style="margin-top:0.5rem;">
+                <span style="color:${order.status === 'completed' ? '#28a745' : '#ffc107'}; font-weight:bold;">${order.status.toUpperCase()}</span>
+                ${order.status === 'pending' ? `<button onclick="completeOrder('${order.id}')" style="background:#28a745;color:white;border:none;padding:0.3rem 0.8rem;border-radius:5px;margin-left:1rem;font-size:0.8rem;cursor:pointer;">Complete Order</button>` : ''}
+            </div>
+        </div>
+    `).reverse().join('');
+}
 
-            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-                isAdminLoggedIn = true;
-                document.getElementById('adminModal').style.display = 'none';
-                document.getElementById('adminPanel').classList.add('active');
-                alert('Admin login successful! You can now edit prices.');
-                makePricesEditable();
-            } else {
-                alert('Invalid credentials!');
-            }
+function completeOrder(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (order) {
+        order.status = 'completed';
+        localStorage.setItem('orders', JSON.stringify(orders));
+        loadOrders();
+    }
+}
+
+// ✅ INITIALIZATION
+document.addEventListener('DOMContentLoaded', () => {
+    // Restore login state on page load
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        isLoggedIn = true;
+        if (currentUser && currentUser.role === 'admin') {
+            isAdminLoggedIn = true;
+            document.getElementById('adminPanel').classList.add('active');
+            makePricesEditable();
+            loadOrders();
         }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            document.getElementById('adminPanel').classList.remove('active');
-            // Reset price inputs to display mode
-            document.querySelectorAll('.price-input').forEach(input => {
-                const span = input.parentElement.querySelector('span');
-                if (span) {
-                    span.textContent = input.value;
-                    input.style.display = 'none';
-                    span.style.display = 'inline';
-                }
-            });
-        }
-
-        function makePricesEditable() {
-            document.querySelectorAll('.price span').forEach(span => {
-                const priceId = span.id;
-                const input = document.createElement('input');
-                input.type = 'number';
-                input.className = 'price-input';
-                input.value = prices[priceId] || span.textContent;
-                input.min = 0;
-                
-                input.onchange = function() {
-                    prices[priceId] = parseInt(this.value);
-                    span.textContent = this.value;
-                };
-                
-                span.parentElement.appendChild(input);
-                input.style.display = 'inline';
-                span.style.display = 'none';
-            });
-        }
-
-        // Size selection functions
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('size-option')) {
-                const sizeOptions = e.target.parentElement.querySelectorAll('.size-option');
-                sizeOptions.forEach(option => option.classList.remove('active'));
-                e.target.classList.add('active');
-                
-                const card = e.target.closest('.menu-card');
-                const priceEl = card.querySelector('.price');
-                const priceIndex = e.target.dataset.size;
-                const pricesArray = JSON.parse(card.dataset.prices);
-                const sizesArray = JSON.parse(card.dataset.sizes);
-                const priceSpan = priceEl.querySelector('span');
-                
-                priceSpan.textContent = pricesArray[priceIndex];
-                priceEl.dataset.priceIndex = priceIndex;
-            }
+    }
+    
+    updateLoginButton();
+    updateCart();
+    
+    // Event listeners
+    const orderType = document.getElementById('orderType');
+    if (orderType) orderType.addEventListener('change', updateModalCart);
+    
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
         });
+    });
+    
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+            header.style.background = 'rgba(255,0,0,0.95)';
+            header.style.backdropFilter = 'blur(10px)';
+        } else {
+            header.style.background = 'linear-gradient(90deg,#ff0000,#cc0000)';
+            header.style.backdropFilter = 'none';
+        }
+    });
+    
+    window.onclick = e => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+        if (e.target.id === 'orderModal') closeModal();
+        if (e.target.id === 'successModal') closeSuccessModal();
+    };
+});
+document.getElementById("menuSearch").addEventListener("keyup",function(){
 
-        function addSelectedToCart(button) {
-            const card = button.closest('.menu-card');
-            const name = card.dataset.name;
-            const priceIndex = card.querySelector('.price').dataset.priceIndex;
-            const pricesArray = JSON.parse(card.dataset.prices);
-            const sizesArray = JSON.parse(card.dataset.sizes);
-            const size = sizesArray ? sizesArray[priceIndex] : '';
-            const price = parseInt(pricesArray[priceIndex]);
-            
-            const itemName = size ? `${name} - ${size}` : name;
-            addToCart(itemName, price);
+let value = this.value.toLowerCase();
+
+document.querySelectorAll(".menu-card,.deal-item").forEach(card=>{
+
+let name = card.dataset.name.toLowerCase();
+
+card.style.display = name.includes(value) ? "block" : "none";
+
+});
+
+});
+</script>
+<audio id="orderSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3">
+</audio>
+<script>
+
+function toggleMenu(){
+    const menu = document.querySelector("nav ul");
+    menu.classList.toggle("active");
+}
+
+
+</script>
+<script>
+
+let pressTimer;
+
+document.querySelectorAll(".editable-image").forEach((img,index)=>{
+
+    let key = "editableImage_" + index;
+
+    // load saved image
+    let saved = localStorage.getItem(key);
+    if(saved){
+        img.src = saved;
+    }
+
+    img.addEventListener("mousedown",startPress);
+    img.addEventListener("touchstart",startPress);
+
+    img.addEventListener("mouseup",cancelPress);
+    img.addEventListener("mouseleave",cancelPress);
+    img.addEventListener("touchend",cancelPress);
+
+    function startPress(e){
+        pressTimer = setTimeout(()=>{
+            openFile(img,key);
+        },1500);
+    }
+
+    function cancelPress(){
+        clearTimeout(pressTimer);
+    }
+
+});
+
+function openFile(img,key){
+
+    let input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = function(e){
+
+        let file = e.target.files[0];
+        let reader = new FileReader();
+
+        reader.onload = function(event){
+
+            img.src = event.target.result;
+            localStorage.setItem(key,event.target.result);
+
         }
 
-        // Cart Functions
-        function addToCart(itemName, price) {
-            cart.push({ name: itemName, price: price, qty: 1 });
-            updateCart();
-            toggleCart();
-            alert(`${itemName} added to cart! 🛒`);
-        }
+        reader.readAsDataURL(file);
 
-        function updateCart() {
-            const cartItems = document.getElementById('cart-items');
-            const cartTotal = document.getElementById('cart-total');
-            
-            cartItems.innerHTML = '';
-            let total = 0;
-            
-            cart.forEach((item, index) => {
-                total += item.price * item.qty;
-                cartItems.innerHTML += `
-                    <div class="cart-item">
-                        <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="${item.name}">
-                        <div style="flex: 1;">
-                            <strong>${item.name}</strong><br>
-                            <small>Rs. ${item.price}/- x ${item.qty}</small>
-                        </div>
-                        <div style="font-weight: bold; color: #ff0000;">
-                            Rs. ${item.price * item.qty}/-
-                        </div>
-                    </div>
-                `;
-            });
-            
-            cartTotal.textContent = `Rs. ${total}/-`;
-            updateModalCart();
-        }
+    }
 
-        function toggleCart() {
-            const cart = document.getElementById('cart');
-            cart.classList.toggle('active');
-        }
+    input.click();
 
-        // Modal Functions
-        function openModal() {
-            if (!isAdminLoggedIn) {
-                document.getElementById('adminModal').style.display = 'block';
-                return;
-            }
-            document.getElementById('orderModal').style.display = 'block';
-            updateModalCart();
-            if (cart.length > 0) {
-                document.getElementById('order-summary-modal').style.display = 'block';
-            }
-        }
+}
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "SENDER_ID",
+  appId: "APP_ID"
+};
 
-        function closeAdminModal() {
-            document.getElementById('adminModal').style.display = 'none';
-            document.getElementById('adminEmail').value = '';
-            document.getElementById('adminPassword').value = '';
-        }
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
 
-        function closeModal() {
-            document.getElementById('orderModal').style.display = 'none';
-        }
-
-        function updateModalCart() {
-            const modalItems = document.getElementById('modal-cart-items');
-            const modalTotal = document.getElementById('modal-total');
-            let total = 0;
-            
-            modalItems.innerHTML = '';
-            cart.forEach(item => {
-                total += item.price * item.qty;
-                modalItems.innerHTML += `
-                    <div style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
-                        <strong>${item.name}</strong> - Rs. ${item.price * item.qty}/-
-                    </div>
-                `;
-            });
-            
-            let deliveryCharge = 0;
-            const orderType = document.getElementById('orderType').value;
-            if (orderType === 'delivery') deliveryCharge = 50;
-            
-            modalTotal.textContent = `Rs. ${total + deliveryCharge}/-`;
-        }
-
-        function placeOrder() {
-            const name = document.getElementById('customerName').value;
-            const phone = document.getElementById('customerPhone').value;
-            const address = document.getElementById('customerAddress').value;
-            const orderType = document.getElementById('orderType').value;
-
-            if (!name || !phone || !address || !orderType || cart.length === 0) {
-                alert('Please fill all fields and add items to cart!');
-                return;
-            }
-
-            orderIdCounter++;
-            document.getElementById('orderId').textContent = `BB${orderIdCounter}`;
-            
-            // Simulate order placement
-            closeModal();
-            document.getElementById('successModal').style.display = 'block';
-            
-            // Reset cart
-            cart = [];
-            updateCart();
-            
-            // Reset form
-            document.getElementById('customerName').value = '';
-            document.getElementById('customerPhone').value = '';
-            document.getElementById('customerAddress').value = '';
-            document.getElementById('orderType').value = '';
-        }
-
-        function closeSuccessModal() {
-            document.getElementById('successModal').style.display = 'none';
-        }
-
-        // Event Listeners
-        document.getElementById('orderType').addEventListener('change', updateModalCart);
-
-        // Close modals when clicking outside
-        window.onclick = function(event) {
-            const adminModal = document.getElementById('adminModal');
-            const orderModal = document.getElementById('orderModal');
-            const successModal = document.getElementById('successModal');
-            
-            if (event.target == adminModal) {
-                closeAdminModal();
-            }
-            if (event.target == orderModal) {
-                closeModal();
-            }
-            if (event.target == successModal) {
-                closeSuccessModal();
-            }
-        }
-
-        // Smooth scrolling for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 0, 0, 0.95)';
-                header.style.backdropFilter = 'blur(10px)';
-            } else {
-                header.style.background = 'linear-gradient(90deg, #ff0000, #cc0000)';
-                header.style.backdropFilter = 'none';
-            }
-        });
-
-        // Initialize
-        updateCart();
-    </script>
+</script>
 </body>
 </html>
