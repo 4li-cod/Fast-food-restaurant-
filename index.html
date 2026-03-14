@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Firebase App (always required) -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<!-- Firebase Database -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script><!-- Firebase App (always required) -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<!-- Firebase Database -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizza Restaurant - Fast Food Restaurant</title>
@@ -562,77 +555,11 @@
         right: 2.5%;
     }
 }
-/* Hamburger Button */
-
-.menu-toggle{
-    display:none;
-    flex-direction:column;
-    cursor:pointer;
-    width:30px;
-}
-
-.menu-toggle span{
-    background:#fff;
-    height:3px;
-    width:100%;
-    margin:4px 0;
-    display:block;
-}
-
-
-/* Responsive Layout */
-
-@media (max-width:768px){
-
-nav ul{
-    display:none;
-    flex-direction:column;
-    width:100%;
-    background:#111;
-    position:absolute;
-    top:60px;
-    left:0;
-}
-
-nav ul.active{
-    display:flex;
-}
-
-.menu-toggle{
-    display:flex;
-}
-
-header{
-    flex-wrap:wrap;
-}
-
-}
-
-
-/* Large Screens (Smart TVs etc) */
-
-@media (min-width:1400px){
-
-body{
-    font-size:20px;
-}
-
-.container{
-    max-width:1400px;
-    margin:auto;
-}
-
-}
     </style>
 </head>
 <body>
     <!-- Header -->
     <header>
-<div class="menu-toggle" onclick="toggleMenu()">
-    <span></span>
-    <span></span>
-    <span></span>
-</div>
 <div style="text-align:center;margin-top:110px;">
 <input type="text" id="menuSearch"
 placeholder="Search food..."
@@ -708,35 +635,35 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
             <h2 class="section-title">👨‍👩‍👧‍👦 FAMILY DEALS</h2>
             <div class="deals-grid">
                 <div class="deal-item" data-prices='["1700"]' data-name="Family Deal 01 - Large Pizza + Drink">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 01" class="deal-image">
                     <h3>🥳 Deal 01</h3>
                     <p>1- Large Pizza<br>1- Lr. Dorzinger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal1-price">1700</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 01 - Large Pizza + Drink', 1700)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 02 - 4 Mighty Zinger + Drink">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 02" class="deal-image">
                     <h3>🍔 Deal 02</h3>
                     <p>4- Mighty Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal2-price">1500</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 02 - 4 Mighty Zinger + Drink', 1500)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1500"]' data-name="Family Deal 03 - Pizza + Burger + Drink">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 03" class="deal-image">
                     <h3>🍕 Deal 03</h3>
                     <p>2- Small Pizza<br>2- Junior Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal3-price">1500</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 03 - Pizza + Burger + Drink', 1500)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["1250"]' data-name="Family Deal 04 - 4 Junior Zinger + Drink">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 04" class="deal-image">
                     <h3>🍗 Deal 04</h3>
                     <p>4- Junior Zinger Burger<br>1- Ltr. Drink</p>
                     <div class="price" data-price-index="0">RS. <span id="deal4-price">1250</span>/-</div>
                     <button class="order-btn" onclick="addToCart('Family Deal 04 - 4 Junior Zinger + Drink', 1250)">Add to Cart</button>
                 </div>
                 <div class="deal-item" data-prices='["920"]' data-name="Family Deal 05 - 4 Chicken Burger + Drink">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Deal 05" class="deal-image">
                     <h3>🍔 Deal 05</h3>
                     <p>4- Chicken Burger<br>
                     1- Ltr. Drink</p>
@@ -753,7 +680,7 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
             <h2 class="section-title">🍕 PIZZA FLAVOURS</h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Tikka Pizza">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Tikka Pizza" class="menu-image">
                     <h3>Chicken Tikka Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -764,7 +691,7 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Fajita Pizza">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Fajita Pizza" class="menu-image">
                     <h3>Chicken Fajita Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -775,7 +702,7 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Cheese Lover Pizza">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1542994983-9debd6af9d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cheese Lover Pizza" class="menu-image">
                     <h3>Cheese Lover Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -786,7 +713,7 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Chicken Supreme Pizza">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1574071318509-55a845f657ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Supreme Pizza" class="menu-image">
                     <h3>Chicken Supreme Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -797,7 +724,7 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["400","750","1050"]' data-sizes='["Small","Medium","Large"]' data-name="Tandoori Pizza">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tandoori Pizza" class="menu-image">
                     <h3>Tandoori Pizza</h3>
                     <div class="size-selector">
                         <span class="size-option active" data-size="0">Small</span>
@@ -817,37 +744,37 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
             <h2 class="section-title">🍔 BURGERS & ROLLS</h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["350"]' data-name="Mighty Zinger Burger">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Mighty Zinger" class="menu-image">
                     <h3>Mighty Zinger Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger1-price">350</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["290"]' data-name="Junior Zinger Burger">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jnior Zinger"class="menu-image">
                     <h3>Junior Zinger Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger2-price">290</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["200"]' data-name="Chicken Patti Burger">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chicken Patti Burger" class="menu-image">
                     <h3>Chicken Patti Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger3-price">200</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["470"]' data-name="Tower Burger">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tower Burger" class="menu-image">
                     <h3>Tower Burger</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger4-price">470</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["260"]' data-name="Zinger Paratha Roll">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Paratha Roll" class="menu-image">
                     <h3>Zinger Paratha Roll</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger5-price">260</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["230"]' data-name="Zinger Shawarma">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1541599468178-c4bd7e14986c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Zinger Shawarma" class="menu-image">
                     <h3>Zinger Shawarma</h3>
                     <div class="price" data-price-index="0">Rs. <span id="burger6-price">230</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
@@ -862,62 +789,61 @@ style="padding:10px;width:300px;border-radius:20px;border:2px solid #ff0000;">
             <h2 class="section-title">🍟 SIDES & BEVARAGES   </h2>
             <div class="menu-grid">
                 <div class="menu-card" data-prices='["480"]' data-name="Spicy Crispy Rice">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spicy Crispy Rice" class="menu-image">
                     <h3>Spicy Crispy Rice</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Pizza Paratha">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pizza Paratha" class="menu-image">
                     <h3>Pizza Paratha </h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Pasta">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta" class="menu-image">
                     <h3>Pasta</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["480"]' data-name="Loaded Fries Large">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1592177595334-7a5a6c07b1ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Loaded Fries" class="menu-image">
                     <h3>Loaded Fries (Large)</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side1-price">480</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["350"]' data-name="Hot Wings">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1631044210430-0bc62e240263?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hot Wings" class="menu-image">
                     <h3>Hot Wings</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side2-price">350</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["150"]' data-name="Crispy Thai Pc">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Crispy Thai" class="menu-image">
                     <h3>Crispy Thai Pc</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side3-price">150</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["150"]' data-name="1 Ltr Drink">
-                  <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="1 Ltr Drink" class="menu-image">
                     <h3>1 Ltr Drink</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side4-price">150</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["70"]' data-name="345ml Drink">
-                    <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="345ml Drink" class="menu-image">
                     <h3>345ml Drink</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side5-price">70</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
                 <div class="menu-card" data-prices='["200"]' data-name="Garlic Bread 5pc">
-                   <img src="burger.jpg" class="editable-image">
+                    <img src="https://images.unsplash.com/photo-1579586140626-0a78b4dfa7fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Garlic Bread" class="menu-image">
                     <h3>Garlic Bread (5pc)</h3>
                     <div class="price" data-price-index="0">Rs. <span id="side6-price">200</span>/-</div>
                     <button class="order-btn" onclick="addToCartFromCard(this)">Add to Cart</button>
                 </div>
         </div>
     </div>
-
     </section>
 
     <!-- Cart Toggle Button -->
@@ -1463,86 +1389,9 @@ card.style.display = name.includes(value) ? "block" : "none";
 <audio id="orderSound">
 <source src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3">
 </audio>
-<script>
 
-function toggleMenu(){
-    const menu = document.querySelector("nav ul");
-    menu.classList.toggle("active");
-}
-
-
-</script>
-<script>
-
-let pressTimer;
-
-document.querySelectorAll(".editable-image").forEach((img,index)=>{
-
-    let key = "editableImage_" + index;
-
-    // load saved image
-    let saved = localStorage.getItem(key);
-    if(saved){
-        img.src = saved;
-    }
-
-    img.addEventListener("mousedown",startPress);
-    img.addEventListener("touchstart",startPress);
-
-    img.addEventListener("mouseup",cancelPress);
-    img.addEventListener("mouseleave",cancelPress);
-    img.addEventListener("touchend",cancelPress);
-
-    function startPress(e){
-        pressTimer = setTimeout(()=>{
-            openFile(img,key);
-        },1500);
-    }
-
-    function cancelPress(){
-        clearTimeout(pressTimer);
-    }
-
-});
-
-function openFile(img,key){
-
-    let input = document.createElement("input");
-    input.type = "file";
-    input.accept = "image/*";
-
-    input.onchange = function(e){
-
-        let file = e.target.files[0];
-        let reader = new FileReader();
-
-        reader.onload = function(event){
-
-            img.src = event.target.result;
-            localStorage.setItem(key,event.target.result);
-
-        }
-
-        reader.readAsDataURL(file);
-
-    }
-
-    input.click();
-
-}
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
-};
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-
-</script>
 </body>
 </html>
+
+
+
